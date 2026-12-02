@@ -2,6 +2,19 @@
 
 All notable changes to this plugin are documented here.
 
+## 0.2.24 - 2026-12-02
+
+- Portfolio triage: record a pass on a deal or a Screening Queue prospect with one reason category and an optional note, after the user confirms. A deal pass records the outcome and archives the deal; both can be undone in EQUIRE.
+- Portfolio triage: stage an IC decision draft (approve, decline or defer) for a person to record in EQUIRE. A draft is never an IC decision.
+
+## 0.2.23 - 2026-11-26
+
+- The underwriting what-if skill uses the sensitivity grid to rank assumptions by their effect on IRR and the senior debt sizing preview to identify the binding lender constraint and supportable proceeds.
+
+## 0.2.22 - 2026-11-23
+
+- Listing screening: search_listings rows carry collected_at and collection_age, and each successful page carries a coverage note that the result is indexed inventory only, with no live discovery. get_listing carries an availability note for that same snapshot. Nothing is filtered or hidden. The skill states collection_age and coverage when the tool returns them.
+
 ## 0.2.21 - 2026-11-23
 
 - Listing copy: the descriptions now name what the assistant can change in EQUIRE with your confirmation, instead of calling what-ifs read-only or saying everything stays within your permissions. No skill or tool behavior change.
