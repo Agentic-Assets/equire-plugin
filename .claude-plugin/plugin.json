@@ -1,7 +1,7 @@
 {
   "name": "equire",
   "displayName": "EQUIRE",
-  "version": "0.2.28",
+  "version": "0.2.29",
   "description": "Brief deals, triage a portfolio, and test underwriting what-ifs with figures tied to cited sources and release basis. With your confirmation it can also create deals, attach documents and photos, add notes and diligence items, queue listings, start market research, and stage valuation and review changes for approval, limited to the permissions and write level you grant. Requires an EQUIRE account.",
   "author": {
     "name": "Agentic Assets",
@@ -10,10 +10,6 @@
   "homepage": "https://www.equire.ai",
   "repository": "https://github.com/Agentic-Assets/equire-plugin",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.equire.ai/privacy",
-  "termsOfServiceUrl": "https://www.equire.ai/terms",
-  "documentationUrl": "https://www.equire.ai/docs/mcp-guide",
-  "supportUrl": "https://www.equire.ai/contact",
   "keywords": [
     "commercial-real-estate",
     "cre",

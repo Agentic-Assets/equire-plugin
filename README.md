@@ -46,7 +46,7 @@ EQUIRE does not use data brokers or paid contact vendors, does not read pages be
 
 **Legal basis.** EQUIRE processes this publicly posted business contact information on the basis of legitimate interests (Article 6(1)(f) of the GDPR and the UK GDPR). Professionals publish these details so that investors and other businesses can contact them about properties and business, and EQUIRE shows them for that same purpose.
 
-**Opting out.** If your business contact details appear in EQUIRE and you want them removed, email admin@agenticassets.ai with your name and the listing or page where they appear. We will remove them from what EQUIRE shows.
+**Opting out.** If your business contact details appear in EQUIRE and you want them removed, email team@agenticassets.ai with your name and the listing or page where they appear. We will remove them from what EQUIRE shows.
 
 ## Scope and limits
 
