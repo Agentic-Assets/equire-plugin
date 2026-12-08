@@ -2,14 +2,19 @@
 
 All notable changes to this plugin are documented here.
 
+## 0.2.30 - 2026-12-07
+
+- Investment workflow and README: file upload guidance no longer suggests changing the assistant's sandbox network settings. If a sandbox upload cannot reach EQUIRE's storage, use the deal's Documents page or photo gallery in EQUIRE.
+- Packaging: the Claude manifest lists the privacy policy, terms, documentation and support links again, which the Claude directory reads for the listing. No tool behavior change.
+
 ## 0.2.29 - 2026-12-07
 
 - README: a listed person asks to have their business contact details removed by emailing team@agenticassets.ai.
-- Packaging: `.claude-plugin/icon.png` returns as Claude's plugin icon, and both icon copies drop their image metadata. `.claude-plugin/plugin.json` no longer repeats the listing links, which the Claude directory keeps in its listing. The GitHub repository carries only the Claude, Codex and Cursor manifests; the portable manifests ship in the ChatGPT package. No skill or tool behavior change.
+- Packaging: Claude's plugin icon returns, and both icon copies drop their image metadata. The Claude manifest no longer repeats the listing links, which the Claude directory keeps in its listing. The GitHub repository carries only the Claude, Codex and Cursor manifests; the portable manifests ship in the ChatGPT package. No skill or tool behavior change.
 
 ## 0.2.28 - 2026-12-07
 
-- Packaging: the duplicate `.claude-plugin/icon.png`, which no manifest read, is removed. The GitHub repository no longer carries image files; the icon ships in the ChatGPT and Codex package. No skill or tool behavior change.
+- Packaging: the duplicate Claude icon, which no manifest read, is removed. The GitHub repository no longer carries image files; the icon ships in the ChatGPT and Codex package. No skill or tool behavior change.
 
 ## 0.2.27 - 2026-12-07
 
