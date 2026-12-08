@@ -2,9 +2,13 @@
 
 All notable changes to this plugin are documented here.
 
+## 0.2.31 - 2026-12-07
+
+- Packaging: the Claude icon is removed again, and the GitHub repository carries no image files. The Claude directory listing uses its uploaded icon; the ChatGPT and Codex package keeps the icon. No skill or tool behavior change.
+
 ## 0.2.30 - 2026-12-07
 
-- Investment workflow and README: file upload guidance no longer suggests changing the assistant's sandbox network settings. If a sandbox upload cannot reach EQUIRE's storage, use the deal's Documents page or photo gallery in EQUIRE.
+- Investment workflow and README: when a file upload cannot complete from the assistant, the guidance points to the deal's Documents page or photo gallery in EQUIRE.
 - Packaging: the Claude manifest lists the privacy policy, terms, documentation and support links again, which the Claude directory reads for the listing. No tool behavior change.
 
 ## 0.2.29 - 2026-12-07
