@@ -2,6 +2,14 @@
 
 All notable changes to this plugin are documented here.
 
+## 0.2.26 - 2026-12-07
+
+- Listing analysis: analyze up to 25 listings at once after the user confirms. For each listing EQUIRE creates its Screening deal, or reuses the one it has, starts its screening run where the organization's autonomy setting allows it, and returns its preliminary screening range. The listing descriptions no longer say listings cannot become deals from a connected assistant.
+
+## 0.2.25 - 2026-12-06
+
+- Deal intake: a new deal records the intended investment plan the user confirms (stabilized acquisition, value-add or ground-up development). The skill asks for it before creating the deal and never infers it from a file. Document and photo attachment and private uploads now require a deal with a known investment plan, and refuse with a link to the deal in EQUIRE until it is set.
+
 ## 0.2.24 - 2026-12-02
 
 - Portfolio triage: record a pass on a deal or a Screening Queue prospect with one reason category and an optional note, after the user confirms. A deal pass records the outcome and archives the deal; both can be undone in EQUIRE.
