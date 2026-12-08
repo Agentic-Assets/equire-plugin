@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here.
 
+## 0.2.28 - 2026-12-07
+
+- Packaging: the duplicate `.claude-plugin/icon.png`, which no manifest read, is removed. The GitHub repository no longer carries image files; the icon ships in the ChatGPT and Codex package. No skill or tool behavior change.
+
 ## 0.2.27 - 2026-12-07
 
 - README: a Business contact information section states where the broker and organization contact details EQUIRE shows come from, the legal basis for showing them, and how a listed person can have them removed. No skill or tool behavior change.
