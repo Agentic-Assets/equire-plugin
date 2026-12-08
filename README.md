@@ -35,6 +35,19 @@ The assistant reads only the organizations and permissions you grant. With Reads
 
 This package contains connector configuration and skill instructions only. It runs no hooks, scripts, or local servers, and it reads no files on your machine. When you use it, your requests and the EQUIRE data they return pass between your AI assistant and one server, `https://www.equire.ai/mcp`, operated by Agentic Assets, under the permissions you granted. Market research runs, attached report links, and listing photo lookups fetch public web pages from EQUIRE's servers, not from your machine. A research run sends search queries to web search providers, built from the deal's market scope (metro, submarket, and property type) and, for a custom search, the request text you approve. EQUIRE processes your data as described in its privacy policy and records each tool call in your organization's audit log. EQUIRE data your assistant receives is then handled under your AI provider's terms and your organization's settings for that assistant. Privacy policy: https://www.equire.ai/privacy
 
+## Business contact information
+
+Some EQUIRE results include the business contact details of named people. EQUIRE shows only details that those people or their firms have already made public:
+
+- **Brokers on listings:** name, title, brokerage, work email address, and work phone number, as the brokerage posts them with a commercial real estate listing on its website so that buyers and investors can ask about the property. EQUIRE shows them as posted.
+- **People at an organization:** names, titles, offices, and published work contact details from that organization's own public web pages, such as its team and about pages, each shown with where it was found.
+
+EQUIRE does not use data brokers or paid contact vendors, does not read pages behind a login, and does not collect personal contact details such as a personal email address, personal phone number, or home address.
+
+**Legal basis.** EQUIRE processes this publicly posted business contact information on the basis of legitimate interests (Article 6(1)(f) of the GDPR and the UK GDPR). Professionals publish these details so that investors and other businesses can contact them about properties and business, and EQUIRE shows them for that same purpose.
+
+**Opting out.** If your business contact details appear in EQUIRE and you want them removed, email admin@agenticassets.ai with your name and the listing or page where they appear. We will remove them from what EQUIRE shows.
+
 ## Scope and limits
 
 EQUIRE supports investment analysis and decision workflows. It is not investment, legal, tax, or appraisal advice, and it does not replace your team's review. Coverage depends on the documents and data in your workspace, and the skills disclose thin evidence, permission limits, and preliminary figures rather than filling gaps. Write actions need a write level that allows them, an organization role that can edit, and an organization billing status that allows writes, and market research uses your organization's metered research allowance. Host support and your account permissions determine which features are available.
