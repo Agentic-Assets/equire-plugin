@@ -33,7 +33,7 @@ Lead with what an investment committee member needs first, then the support:
 - **Snapshot:** property, location, type, size, phase, and price.
 - **Economics:** NOI, cap rate, price per square foot or per unit, and headline returns when a saved valuation exists, each as EQUIRE returned it. Leave out a metric the briefing did not return rather than deriving it.
 - **Open risks:** the top risk flags and blocking diligence items, most severe first.
-- **Evidence:** cite each figure that came from a document as `[Source: <document name>, p. <page>]`, or as `[Source: <document name>, <section>]` when EQUIRE returned no page, using only the document, page, and section EQUIRE returned. Never supply a page number yourself.
+- **Evidence:** cite each figure that came from a document with the document name and page, as in `[Source: Rent Roll, p. 2]`, or with the section when EQUIRE returned no page, as in `[Source: Lease, Section 4]`, using only the document, page, and section EQUIRE returned. Never supply a page number yourself.
 
 Keep these rules:
 
