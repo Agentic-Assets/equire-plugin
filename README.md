@@ -13,6 +13,7 @@ Ask for a workflow by name, or describe what you need and the assistant picks th
 - **listing-screening**: search EQUIRE's market listing index, see what is new for one of your Investment Mandates with each listing's fit, inspect offering memorandum facts with their caveats, and queue a listing for screening after you confirm.
 - **market-research**: broker reports, supply, comparable sales, and metro trends for a deal, run only from a plan you approve.
 - **investment-workflow**: document evidence across deals, deal notes, diligence items, review-item proposals, and the interactive EQUIRE workspace.
+- **firm-brain**: answer firm-wide questions from reviewed firm memory, Firm Vault, Brand Kit, and retained website evidence, and stage firm documents or knowledge notes with clarifying questions for administrator review.
 
 ## Connect
 
@@ -20,7 +21,7 @@ EQUIRE's server address is https://www.equire.ai/mcp. Add EQUIRE where your assi
 
 EQUIRE shows its own consent screen during sign-in. You choose which organizations to share, which permissions to grant, and a write level: Read Only, Reads & Staged Changes, Deal Intake, or Routine Workflow Updates. If the assistant omits a permission request or sends a blank one, EQUIRE requests every currently supported permission within that client's registration. Valid requested permissions start selected. Review the permissions and the final grant summary before authorizing. Consent starts at Routine Workflow Updates, lowered when a selected organization's saved Assistant access policy requires it. Organizations without a saved policy also default to Routine Workflow Updates; saved administrator limits remain in force. Review or revoke the connection at any time in EQUIRE. Connect EQUIRE once per assistant; a second connection to the same server shows every tool twice.
 
-Organization Website Search and Organization Website Knowledge are separate permissions. When both are requested, both start selected; you can uncheck either before authorizing. EQUIRE keeps your current sign-in session encrypted on its server to search retained website evidence under your existing access. Search uses your current organization even if the connection includes others. It ends when that session ends, so reconnect to search again even if the assistant connection is still active. EQUIRE keeps no long-lived sign-in for this search. Search requires Organization Website Knowledge as well as Organization Website Search. Keep both selected to enable search; source-detail retrieval requires Organization Website Knowledge. An existing client registration may not offer the search permission yet.
+Organization Website Knowledge covers retained public website pages, reported investments, sourced people, updates, and website search across authorized organizations without a separate expiring session sign-in. During consent, non-acquisitions members can also pick Company Brain Only (read-only firm knowledge) or Company Brain + Contribute (read plus staged Firm Brain contributions) in one click.
 
 ## What the assistant can change
 
