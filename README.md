@@ -18,15 +18,13 @@ Ask for a workflow by name, or describe what you need and the assistant picks th
 
 ## Connect
 
-Official EQUIRE listings for [Claude](https://claude.ai/customize/plugins/id/ba92be66-83e4-4b34-8e6e-5907127ef924%40anthropic-plugin-directory) and [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad0419de3708191a3b4f8a520b334fc).
-
 EQUIRE's server address is https://www.equire.ai/mcp. Add EQUIRE where your assistant lists it, or as a custom connector with that address where your plan allows custom connectors, then sign in with your EQUIRE account. The plugin never asks you to type sign-in details into the conversation. A connector added on its own reaches EQUIRE's tools but not this plugin's skills.
 
 EQUIRE shows its own consent screen during sign-in. You choose which organizations to share, which permissions to grant, and a write level: Read Only, Reads & Staged Changes, Deal Intake, or Routine Workflow Updates. Your assistant can request any supported permission. If it omits the request or sends a blank one, EQUIRE uses the assistant's registered defaults. Requested permissions start selected. Review the permissions and the final grant summary before authorizing. Consent starts at Routine Workflow Updates, lowered when a selected organization's saved Assistant access policy requires it. Organizations without a saved policy also default to Routine Workflow Updates; saved administrator limits remain in force. Review or revoke the connection at any time in EQUIRE. Connect EQUIRE once per assistant; a second connection to the same server shows every tool twice.
 
 Organization Website Knowledge covers retained public website pages, reported investments, sourced people, updates, and website search across authorized organizations without a separate expiring session sign-in. When offered, choose Company Brain Only to read firm knowledge or Company Brain + Contribute to also submit documents and notes. Neither grants access to deal rooms.
 
-If EQUIRE allows a tool your assistant lacks, granting more permissions will not add it. Open Organization in EQUIRE to explore shared knowledge or Memory to contribute.
+If EQUIRE allows a tool your assistant lacks, granting more permissions will not add it. Open Organization in EQUIRE to explore shared knowledge, and choose Add on its Knowledge page to contribute.
 
 ## What the assistant can change
 
