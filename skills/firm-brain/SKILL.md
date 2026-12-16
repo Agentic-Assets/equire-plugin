@@ -23,7 +23,7 @@ Read the organization's shared knowledge base across acquisitions, investor rela
 ### 1. Identify the organization and granted scope
 
 1. Call `get_equire_context`. If the connection covers more than one organization, list each by name and returned ID and ask which organization to use.
-2. Use only tools this assistant offers and the connection allows. If a permitted tool is missing here, point to Organization for shared knowledge or Memory for contributions. For an access denial, report the specific reason EQUIRE returned.
+2. Use only tools this assistant offers and the connection allows. If a permitted tool is missing here, point to Organization for shared knowledge and to Add on its Knowledge page for contributions. For an access denial, report the specific reason EQUIRE returned.
 
 ### 2. Answer firm-wide questions
 
@@ -43,7 +43,7 @@ Separate reviewed rules, confirmed strategy and Brand Kit from public website cl
 Active members, including viewers, can contribute with Firm Memory, Governed Proposals and at least Reads & Staged Changes. Company Brain + Contribute selects these when offered.
 
 1. Before calling `firm_brain_intake` to prepare an upload, complete an upload, stage a text note, or submit clarifying answers, confirm with the user the exact organization, file or note title, and what will be staged for review.
-2. For a transferable local file (PDF, Word, PowerPoint, Excel, CSV, plain text, or Markdown), call `firm_brain_intake` with the prepare upload action once the user confirms, transfer the bytes using the returned upload instructions, and then after the user confirms again call `firm_brain_intake` with the complete upload action and the returned upload handle. If the host cannot transfer file bytes, offer to stage pasted text with the propose note action or direct the user to the Firm Brain intake card on the Memory page in EQUIRE.
+2. For a transferable local file (PDF, Word, PowerPoint, Excel, CSV, plain text, or Markdown), call `firm_brain_intake` with the prepare upload action once the user confirms, transfer the bytes using the returned upload instructions, and then after the user confirms again call `firm_brain_intake` with the complete upload action and the returned upload handle. If the host cannot transfer file bytes, offer to stage pasted text with the propose note action or direct the user to Add on the Organization Knowledge page in EQUIRE.
 3. For a short policy note, FAQ answer, or draft firm rule in conversation, state the exact title and text, confirm with the user first, and after the user confirms call `firm_brain_intake` with the propose note action.
 4. Check the returned intake status:
    - If EQUIRE flags the file as a live single-deal document (such as an offering memorandum, rent roll, operating statement, or lease), stop firm-wide intake and tell the user to upload it into a Deal Room instead.
