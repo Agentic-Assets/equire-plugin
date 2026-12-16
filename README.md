@@ -14,14 +14,19 @@ Ask for a workflow by name, or describe what you need and the assistant picks th
 - **market-research**: broker reports, supply, comparable sales, and metro trends for a deal, run only from a plan you approve.
 - **investment-workflow**: document evidence across deals, deal notes, diligence items, review-item proposals, and the interactive EQUIRE workspace.
 - **firm-brain**: answer firm-wide questions from reviewed firm memory, Firm Vault, Brand Kit, and retained website evidence, and stage firm documents or knowledge notes with clarifying questions for administrator review.
+- **house-format** helps organization administrators inspect an IC memo template, save a draft after confirmation and preview a fictional memo with the firm's branding. Publish in House Format Studio.
 
 ## Connect
 
+Official EQUIRE listings for [Claude](https://claude.ai/customize/plugins/id/ba92be66-83e4-4b34-8e6e-5907127ef924%40anthropic-plugin-directory) and [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad0419de3708191a3b4f8a520b334fc).
+
 EQUIRE's server address is https://www.equire.ai/mcp. Add EQUIRE where your assistant lists it, or as a custom connector with that address where your plan allows custom connectors, then sign in with your EQUIRE account. The plugin never asks you to type sign-in details into the conversation. A connector added on its own reaches EQUIRE's tools but not this plugin's skills.
 
-EQUIRE shows its own consent screen during sign-in. You choose which organizations to share, which permissions to grant, and a write level: Read Only, Reads & Staged Changes, Deal Intake, or Routine Workflow Updates. If the assistant omits a permission request or sends a blank one, EQUIRE requests every currently supported permission within that client's registration. Valid requested permissions start selected. Review the permissions and the final grant summary before authorizing. Consent starts at Routine Workflow Updates, lowered when a selected organization's saved Assistant access policy requires it. Organizations without a saved policy also default to Routine Workflow Updates; saved administrator limits remain in force. Review or revoke the connection at any time in EQUIRE. Connect EQUIRE once per assistant; a second connection to the same server shows every tool twice.
+EQUIRE shows its own consent screen during sign-in. You choose which organizations to share, which permissions to grant, and a write level: Read Only, Reads & Staged Changes, Deal Intake, or Routine Workflow Updates. Your assistant can request any supported permission. If it omits the request or sends a blank one, EQUIRE uses the assistant's registered defaults. Requested permissions start selected. Review the permissions and the final grant summary before authorizing. Consent starts at Routine Workflow Updates, lowered when a selected organization's saved Assistant access policy requires it. Organizations without a saved policy also default to Routine Workflow Updates; saved administrator limits remain in force. Review or revoke the connection at any time in EQUIRE. Connect EQUIRE once per assistant; a second connection to the same server shows every tool twice.
 
-Organization Website Knowledge covers retained public website pages, reported investments, sourced people, updates, and website search across authorized organizations without a separate expiring session sign-in. During consent, non-acquisitions members can also pick Company Brain Only (read-only firm knowledge) or Company Brain + Contribute (read plus staged Firm Brain contributions) in one click.
+Organization Website Knowledge covers retained public website pages, reported investments, sourced people, updates, and website search across authorized organizations without a separate expiring session sign-in. When offered, choose Company Brain Only to read firm knowledge or Company Brain + Contribute to also submit documents and notes. Neither grants access to deal rooms.
+
+If EQUIRE allows a tool your assistant lacks, granting more permissions will not add it. Open Organization in EQUIRE to explore shared knowledge or Memory to contribute.
 
 ## What the assistant can change
 
@@ -46,7 +51,7 @@ EQUIRE does not use data brokers or paid contact vendors, does not read pages be
 
 ## Scope and limits
 
-EQUIRE supports investment analysis and decision workflows. It is not investment, legal, tax, or appraisal advice, and it does not replace your team's review. Coverage depends on the documents and data in your workspace, and the skills disclose thin evidence, permission limits, and preliminary figures rather than filling gaps. Write actions need a write level that allows them, an organization role that can edit, and an organization billing status that allows writes, and market research uses your organization's metered research allowance. Host support and your account permissions determine which features are available.
+EQUIRE supports investment analysis and decision workflows. It is not investment, legal, tax, or appraisal advice, and it does not replace your team's review. Coverage depends on the documents and data in your workspace, and the skills disclose thin evidence, permission limits, and preliminary figures rather than filling gaps. Writes depend on your permissions, write level, role and organization billing status. Viewers can contribute to Firm Brain with Firm Memory and staged access. Only deal editors can change deal records. Market research uses your organization's metered research allowance. Host support and your account permissions determine which features are available.
 
 ## Support and terms
 
