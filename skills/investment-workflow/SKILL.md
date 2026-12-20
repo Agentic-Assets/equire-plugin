@@ -1,11 +1,11 @@
 ---
 name: investment-workflow
-description: Work an EQUIRE deal end to end with the connected EQUIRE workspace. Use to open the interactive deal workspace, search and cite source documents across deals, read or add deal notes, review or update diligence items, inspect prospect evidence, or stage a review-item resolution for approval in EQUIRE. Applies to an EQUIRE investment workflow, not generic real estate questions or working on code.
+description: Work an EQUIRE deal end to end with the connected EQUIRE workspace. Use to open the interactive deal workspace, search and cite source documents across deals, read or add deal notes, review or update diligence items, inspect prospect evidence, or stage a review-item resolution for approval in EQUIRE. Applies to an EQUIRE deal workflow, not generic real estate questions or working on code.
 ---
 
 # Investment workflow
 
-Move a deal forward in EQUIRE: find the evidence, record what the team needs to know, keep diligence current, and propose review resolutions for a person to approve.
+Use the selected organization's role for vocabulary and decisions; follow existing permissions for every action. Move a deal forward: find evidence, record notes, track diligence, and stage review resolutions for human approval.
 
 ## Ground rules
 
@@ -20,7 +20,7 @@ Move a deal forward in EQUIRE: find the evidence, record what the team needs to 
 
 ## Orient
 
-1. Call `get_equire_context` to see the organizations, granted permissions, and available tools. Select one organization by its returned ID.
+1. Call `get_equire_context` (paging `pagination.next_offset` as `offset` until null/absent) and combine organizations, policies, and tool_access. Select one organization by returned ID.
 2. Resolve the deal with `list_deals` or `search`, and keep its returned ID. For compact facts, economics, deadlines, and counts, call `get_deal_summary`; for an organization overview, call `get_organization_summary`.
 3. Where the host supports interactive apps, call `open_equire_workspace` (optionally with the organization ID or deal ID) to open the EQUIRE deal workspace for browsing deals, briefings, and source evidence. It changes no data. Where the host cannot show it, continue with the tools below.
 

@@ -5,7 +5,7 @@ description: Screen commercial real estate listings for sale or lease in EQUIRE'
 
 # Listing screening
 
-Search the EQUIRE market listing index, inspect a listing with its caveats, and queue one for screening only when the user confirms. These listings are a market-wide index, not the user's own deals.
+Search the EQUIRE market listing index, inspect a listing with its caveats, and queue one for acquisition screening after confirmation. These listings are a market-wide index, not the user's own deals.
 
 ## Ground rules
 

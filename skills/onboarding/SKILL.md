@@ -5,6 +5,7 @@ description: Help a user connect the EQUIRE plugin, choose an EQUIRE organizatio
 
 # Start with EQUIRE
 
+EQUIRE supports equity sponsors, lenders, and investment sales teams. Use the selected organization's role when the connection reports one.
 Connect EQUIRE, choose an organization, and route the user's first question to the right workflow.
 
 ## Ground rules
@@ -28,7 +29,7 @@ Organization Website Knowledge covers retained public website pages, reported in
 
 ## Steps
 
-1. Call `get_equire_context` for the user, organizations, permissions and tool access. Check which tools this assistant actually offers. Use only tools available in both places.
+1. Call `get_equire_context` for the user, organizations, permissions and tool access. Use all pages. Pass `pagination.next_offset` as `offset` until null or absent and combine organizations, policies and tool_access. Check which tools this assistant actually offers. Use only tools available in both places.
 2. If the connection covers more than one organization, list each by name with its returned ID and ask which one to use. Use that organization ID in every later call that accepts one.
 3. For a firm overview, call `get_organization_summary` with the chosen ID only if the tool is permitted and available here. Report portfolio counts and recent deals only with Deals read permission and only as returned.
 4. Explain what EQUIRE can do with the granted permissions and write level, using the tool availability from step 1:

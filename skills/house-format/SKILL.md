@@ -1,11 +1,11 @@
 ---
 name: house-format
-description: Help an active organization administrator inspect, copy, edit and preview a reusable EQUIRE House Format. Use for IC memo layouts, writing guidance, section order, source display, draft comparisons and branded sample PDFs. Use the Deal Room for changes to a single deal.
+description: Help an active organization administrator inspect, copy, edit, preview and match a reusable EQUIRE House Format to real firm examples. Use for IC memos and other supported deliverables, including stage layouts, page composition, writing guidance, section order, source display, Brand Kit separation, draft comparisons and visual PDF previews. Use the Deal Room for changes to a single deal.
 ---
 
 # House Format
 
-Review an organization's reusable template, save confirmed changes as a draft and check how it prints on a fictional example.
+Inspect, edit, preview and match an organization's reusable IC memo or deliverable template to real firm examples, saving confirmed changes as a draft and checking how it prints on a fictional sample.
 
 ## Ground rules
 
@@ -18,29 +18,30 @@ Review an organization's reusable template, save confirmed changes as a draft an
 - A person reviews staged proposals in EQUIRE. Report a change as applied or undone only when workspace readback confirms it. Investment committee decisions, data release, deal conversion, and external sharing require their own workflows.
 - If a required tool is missing or access fails, explain and stop. Never substitute memory or web search. If EQUIRE allows a tool the assistant lacks, direct the user to EQUIRE without requesting more access.
 
-## Choose the template
+## Choose the template and inspect branding
 
-1. Call `get_equire_context`. Check the chosen organization, active administrator role and House Format permissions. Reads and previews need house_format:read. A draft save also needs house_format:write and Routine Workflow Updates.
-2. Use `get_house_format` with org_id, artifact_kind and section outline. Start with ic_memo for an IC memo. Pass the selected templateId from the list as template_id, then read that template. If the organization has only a starter, identify it as the starting point for the first draft. Ask if the target or stage is unclear.
-3. Check formatSource. The working version opens the saved draft, published revision or starter, in that order. If draftBehindPublished is true or the draft base predates the published revision, show both revision numbers. Ask whether to keep editing that draft or start a separate copy from published. Stop edits if the draft is unreadable.
-4. Read only the relevant sections, voice, theme, layout or page. Request include_operation_guide for supported edits. Keep guidance reusable across deals. Leave property facts and figures in the Deal Room.
-5. For writing guidance, read the sections slice of the chosen version. Identify every stage that uses the section. In upsert_section, fields.brief replaces the entire brief. Preserve all unchanged instructions, including headings and tables. If the user wants a change for just one stage of a shared section, explain the impact before proposing a separate copy.
+1. Call `get_equire_context`. Use all pages. Pass `pagination.next_offset` as `offset` until null or absent and combine organizations, policies and tool_access. Verify the chosen organization, active administrator role and permissions: reads and previews need house_format:read; a draft save also needs house_format:write and Routine Workflow Updates.
+2. Call `get_house_format` with org_id, artifact_kind (ic_memo, offering_memorandum, loan_package, equity_package, executive_summary, risk_assessment, term_sheet, comparable_sales, broker_opinion_of_value, market_analysis_report or a custom kind) and section outline. Pass templateId as template_id, check capabilities (supportsCompositionLayouts and supportsSectionOutline), note a starter if none is saved, and ask when target or stage is unclear.
+3. Check formatSource (saved draft, published revision or starter, in that order). If draftBehindPublished is true or the draft base predates headRevisionNo, show both revisions and ask whether to edit that draft or start a separate copy from published. Stop edits if draftUnreadable is true.
+4. When firm_memory:read is available, call `get_brand_kit` with org_id to inspect colors, fonts, logos, contact block and legal boilerplate; otherwise note the gap and point to Brand Kit in EQUIRE.
+5. Read only needed slices (sections, voice, theme, layout or page) with include_operation_guide for exact supported operations, presentation fields, section briefs and composition blocks. For writing guidance, read sections first and note every stage using the section: in upsert_section, fields.brief replaces the entire brief across all stages using it, so preserve unchanged instructions, headings and tables and explain cross-stage impact before proposing a separate copy.
+
+## Match real firm examples
+
+When an administrator supplies real memos or deliverables to match, run this iterative loop:
+
+1. **Forensic intake:** Separate firm-authored memos and deliverables from third-party broker packages (such as outside broker OMs) so external styling never pollutes the template. Extract only reusable rules (stage variants, orientation, cover and divider framing, header and footer chrome, section order, recurring tables and exhibits, voice, metric and number conventions, and committee pushback framing). Keep deal facts, figures, tenants and dates in the Deal Room.
+2. **Gap matrix:** Compare examples against `get_house_format` and `get_brand_kit`. Split **Brand Kit gaps** (colors, fonts, logos, contact block, legal boilerplate -> Brand Kit) from **House Format gaps** (stages, layouts, pages, blocks, sections, briefs, guidance, chrome, tables, source display). When capabilities exclude layout or section outlines, keep edits to presentation styles, source display and voice.
+3. **Patch and visual loop:** Propose a concise patch plan (preferring a named copy from published for major redesigns), confirm with the user, save via `patch_house_format_draft` once the user confirms, verify with `get_house_format` readback, and inspect pages via `render_house_format_preview` (visual on cover and changed or key pages, compare_baseline when a baseline exists, standard and dense sample_profile across each stage layout). Compare against the firm's example pages (cover framing, chrome, subsection bands, table density, orphan page splits, missing exhibits or guidance), report concrete gaps, ask the user to confirm each next patch before calling `patch_house_format_draft`, and repeat until each stage matches cleanly. Disclose unsupported layout or style limits plainly rather than faking them.
 
 ## Save and verify
 
-1. Before any save, require formatSource, draftUpdatedAt and headRevisionNo in a fresh working read. Check that the write tool supports both revision checks, plus version and save_as_name for copies. Stay read-only and direct the user to Studio if support is missing. If the published and working reads disagree on headRevisionNo, refresh both and review the changes again.
-2. Show the organization, template, source version, affected stages, exact changes and any new name. For a preview alone, skip the save.
-3. After the user confirms that exact change, call `patch_house_format_draft` with the selected IDs and the smallest set of ops. Pass the latest working read's draftUpdatedAt as expected_updated_at and headRevisionNo as expected_head_revision_no, preserving null values. For a separate copy, supply save_as_name and the chosen version. Only use published on a write with a new name. Never substitute an edit to the original for a requested copy. Use an empty ops list only for an unchanged named copy.
-4. For a copy, require createdCopy to be true and a new templateId. Read back the returned templateId with `get_house_format`. Check the edits and preserved guidance. A new copy must be unpublished and must leave the default unchanged. Report warnings and any issues blocking publication. On a conflict or uncertain result, read again before proposing another save. Get fresh confirmation for each further change.
+1. Require formatSource, draftUpdatedAt and headRevisionNo from a fresh working read, and confirm the write tool supports both revision checks plus version and save_as_name for copies (stay read-only and point to Studio if missing). Refresh both reads if published and working disagree on headRevisionNo.
+2. State the organization, template, source version, affected stages, exact changes and any save_as_name. Skip the save for a preview alone.
+3. After the user confirms that exact change, call `patch_house_format_draft` with the selected IDs and smallest op set. Pass draftUpdatedAt as expected_updated_at and headRevisionNo as expected_head_revision_no, preserving nulls. For a copy, supply save_as_name and version (published only with save_as_name; never substitute an in-place edit for a requested copy; empty ops only for an unchanged named copy).
+4. For a copy, require createdCopy and a new unpublished templateId leaving the default unchanged. Read back templateId with `get_house_format` to verify edits, preserved guidance, warnings and issues blocking publication. On a conflict or uncertain result, reread first and ask the user to confirm each further change.
 
 ## Check the result
 
-- Call `render_house_format_preview` with the template ID and explicit version, working or published. Select the stage's layout_id when available. Use the same sample_profile for both versions. Start with standard and try dense to check overflow.
-- Use visual with specific pages to inspect the cover and any changes. Use compare_baseline for a draft with a published revision. Check that the compared layouts match. A new copy may have no baseline, so render the source separately. Report which pages you saw and any missing branding or artwork. A fictional preview cannot verify an actual deal export.
-- Return studioUrl and the private pdfUrl when provided. The PDF requires an authorized EQUIRE session. Request a fresh preview if the format or branding changed.
-
-## Example
-
-For “Try a shorter Opportunity section in a copy of our published Initial IC template,” read the published section and the working revision details. Propose the exact writing guidance and copy name. After confirmation, save the named draft from published, check the saved guidance and show both Initial previews. Explain that the sample illustrates layout and that testing the writing requires drafting a memo.
-
-Use House Format Studio to review a Word or PDF import proposal or publish a revision. A prior memo can suggest sections and writing preferences. Check layout separately. Make organization-wide brand changes in Brand Kit. Never send local paths, file contents or external links as draft edits.
+- Call `render_house_format_preview` with template_id, explicit version (working or published), the stage's layout_id when available and the same sample_profile across compared versions (start with standard, then test dense for overflow). Use visual (up to two pages per call) for cover and key changes, and compare_baseline when a published revision exists (verify compared layouts match; render the source separately for a new copy). Report inspected pages plus brandingStatus and artworkStatus. A fictional sample checks layout and styling only; testing writing quality requires drafting a deal memo.
+- Return studioUrl and private pdfUrl when provided (opening the PDF requires an authorized EQUIRE session), and request a fresh preview after format or branding changes. Direct the user to House Format Studio to review a Word or PDF import proposal or publish a revision, and to Brand Kit for firm-wide brand assets. Never send local paths, file contents or external links as draft edits.
