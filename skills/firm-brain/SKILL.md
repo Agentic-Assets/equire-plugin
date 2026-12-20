@@ -22,7 +22,7 @@ Read the organization's shared knowledge base across acquisitions, investor rela
 
 ### 1. Identify the organization and granted scope
 
-1. Call `get_equire_context`. If the connection covers more than one organization, list each by name and returned ID and ask which organization to use.
+1. Call `get_equire_context`. Use all pages. Pass `pagination.next_offset` as `offset` until null or absent and combine organizations, policies and tool_access. If the connection covers more than one organization, list each by name and returned ID and ask which organization to use.
 2. Use only tools this assistant offers and the connection allows. If a permitted tool is missing here, point to Organization for shared knowledge and to Add on its Knowledge page for contributions. For an access denial, report the specific reason EQUIRE returned.
 
 ### 2. Answer firm-wide questions

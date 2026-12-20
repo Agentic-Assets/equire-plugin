@@ -5,7 +5,7 @@ description: Run underwriting sensitivities that save nothing through an EQUIRE 
 
 # Underwriting what-if
 
-Use the saved valuation to test specific assumptions, rank their effect on returns, or size a senior loan against lender limits.
+Use the saved valuation to test assumptions and report the results relevant to the firm's decision, including investment returns or senior loan sizing against lender limits.
 
 ## Ground rules
 

@@ -1,6 +1,6 @@
 # EQUIRE plugin
 
-[EQUIRE](https://www.equire.ai) is a governed commercial real estate deal workspace for acquisitions and investment teams, built by [Agentic Assets](https://agenticassets.ai). When the offering memorandum, rent roll, and T-12 disagree, the team needs to know which figure to trust before investment committee, not during it. This plugin connects a compatible AI assistant (Claude, ChatGPT, Codex, or Cursor) to your EQUIRE account and adds skills for deal briefings, portfolio triage, underwriting what-ifs, listing screening, market research, and diligence. The skills instruct the assistant to use only what EQUIRE returns from the deals, documents, valuation models, listings, and research you can access, and to state each figure's source and release basis. It requires an EQUIRE account.
+[EQUIRE](https://www.equire.ai) is a governed commercial real estate workspace for equity sponsors, lenders, and investment sales teams, built by [Agentic Assets](https://agenticassets.ai). Trace conflicting figures from offering memorandums, rent rolls, and operating statements before a purchase, credit, or sale decision. This plugin connects a compatible AI assistant (Claude, ChatGPT, Codex, or Cursor) to your EQUIRE account and adds skills for deal briefings, portfolio triage, underwriting what-ifs, listing screening, market research, and diligence. The skills instruct the assistant to use only what EQUIRE returns from the deals, documents, valuation models, listings, and research you can access, and to state each figure's source and release basis. It requires an EQUIRE account.
 
 ## Skills
 
@@ -14,7 +14,7 @@ Ask for a workflow by name, or describe what you need and the assistant picks th
 - **market-research**: broker reports, supply, comparable sales, and metro trends for a deal, run only from a plan you approve.
 - **investment-workflow**: document evidence across deals, deal notes, diligence items, review-item proposals, and the interactive EQUIRE workspace.
 - **firm-brain**: answer firm-wide questions from reviewed firm memory, Firm Vault, Brand Kit, and retained website evidence, and stage firm documents or knowledge notes with clarifying questions for administrator review.
-- **house-format** helps organization administrators inspect an IC memo template, save a draft after confirmation and preview a fictional memo with the firm's branding. Publish in House Format Studio.
+- **house-format**: help organization administrators inspect, copy, edit, preview and match a reusable IC memo or deliverable template to real firm examples while keeping Brand Kit updates separate. Publish in House Format Studio.
 
 ## Connect
 

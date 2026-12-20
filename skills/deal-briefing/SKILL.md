@@ -1,11 +1,11 @@
 ---
 name: deal-briefing
-description: Brief the user on one deal in their EQUIRE workspace with cited source excerpts. Use when the user asks about a specific deal or property they track in EQUIRE, says "tell me about" or "where are we on" a deal, asks to prep for investment committee, a call, or a site visit, or wants a deal summary they can forward. Not for general real estate questions, properties outside EQUIRE, or working on code.
+description: Brief the user on one deal in their EQUIRE workspace with cited source excerpts. Use when the user asks about a specific deal or property they track in EQUIRE, says "tell me about" or "where are we on" a deal, asks to prep for an investment or credit committee, a seller discussion, a call, or a site visit, or wants a deal summary they can forward. Not for general real estate questions, properties outside EQUIRE, or working on code.
 ---
 
 # Deal briefing
 
-Produce an investment-committee-style briefing for one EQUIRE deal from a single governed briefing call, with each document figure cited.
+Produce a decision briefing for one EQUIRE deal from a single governed briefing call, with each document figure cited. Use the firm role returned with the deal when it is available.
 
 ## Ground rules
 
@@ -28,7 +28,7 @@ Produce an investment-committee-style briefing for one EQUIRE deal from a single
 
 ## Write the briefing
 
-Lead with what an investment committee member needs first, then the support:
+Lead with what the decision maker needs first. For a lender, emphasize collateral, repayment and open borrower diligence. For an investment sales team, emphasize seller priorities, support for pricing, and open disclosure questions. Use only the evidence returned by EQUIRE.
 
 - **Snapshot:** property, location, type, size, phase, and price.
 - **Economics:** NOI, cap rate, price per square foot or per unit, and headline returns when a saved valuation exists, each as EQUIRE returned it. Leave out a metric the briefing did not return rather than deriving it.

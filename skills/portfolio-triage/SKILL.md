@@ -5,6 +5,7 @@ description: Triage the user's EQUIRE portfolio or deal pipeline. Use when the u
 
 # Portfolio triage
 
+Use the firm role for the organization being reviewed, if EQUIRE provides it. Pass and investment committee workflows apply to investment screening requests. For a lender, prioritize unresolved credit evidence and collateral risks.
 Rank the user's EQUIRE deals by open risk and give a next step for each deal that needs action.
 
 ## Ground rules
@@ -20,7 +21,7 @@ Rank the user's EQUIRE deals by open risk and give a next step for each deal tha
 
 ## Steps
 
-1. Call `get_equire_context` if you do not yet know the user's organizations. If the connection covers more than one, ask which one unless the user said.
+1. Call `get_equire_context` if you do not yet know the user's organizations. Use all pages. Pass `pagination.next_offset` as `offset` until null or absent and combine organizations, policies and tool_access. If the connection covers more than one, ask which one unless the user said.
 2. Call `get_portfolio_rollup` with that organization ID. It returns open issues by severity, the status of all issues, deals ranked by risk, and, with the matching permissions, diligence completion and governed value, returns, and risk metrics with each metric's basis.
 3. For the three to five deals with the highest risk, call `list_deal_health_issues` with each deal ID to get the specific blockers. Do not fetch every deal.
 4. For a weekly review, call `get_deal_activity` with the this_week preset on those deals to say what changed.
