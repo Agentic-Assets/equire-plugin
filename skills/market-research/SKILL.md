@@ -1,11 +1,11 @@
 ---
 name: market-research
-description: Research the commercial real estate market around EQUIRE deals, including broker reports, supply pipeline, comparable sales, rents and vacancy, cap rates, and metro trends. Use when the user asks for market research, submarket context, broker or brokerage reports, comps, or metro economic trends for an EQUIRE deal, or wants to attach a report link to a deal. Not for market comparisons that involve no EQUIRE deal, non-real-estate market research, or working on code.
+description: Research the commercial real estate market around EQUIRE deals or any standalone U.S. street address, including benchmark demographics, flood and hazard exposure, broker reports, supply pipeline, comparable sales, rents and vacancy, cap rates, and metro trends. Use when the user asks for market research, trade-area demographics, submarket context, broker or brokerage reports, comps, or metro economic trends for an EQUIRE deal or a U.S. street address, or wants to attach a report link to a deal. Not for non-real-estate market research or working on code.
 ---
 
 # Market research
 
-Gather source-grounded market evidence for one or more EQUIRE deals from a plan the user approves, then report it as evidence rather than an underwriting decision.
+Gather source-grounded market evidence for one or more EQUIRE deals or for any standalone U.S. street address, then report it as evidence rather than an underwriting decision.
 
 ## Ground rules
 
@@ -18,9 +18,15 @@ Gather source-grounded market evidence for one or more EQUIRE deals from a plan 
 - A person reviews staged proposals in EQUIRE. Report a change as applied or undone only when workspace readback confirms it. Investment committee decisions, data release, deal conversion, and external sharing require their own workflows.
 - If a required tool is missing or access fails, explain and stop. Never substitute memory or web search. If EQUIRE allows a tool the assistant lacks, direct the user to EQUIRE without requesting more access.
 
+## Research an address (no deal required)
+
+1. When the user provides a U.S. street address with no EQUIRE deal, call `get_address_market_report` directly with the address (or structured street, city, state, and postal code). Supply the property type when known so sector-specific cap rates, brokerage perspectives, supply, asking rates, and CMBS debt terms are included, and request drive-time trade areas only when the user asks for them.
+2. Report the formatted Markdown report and structured metrics with their provenance and caveats: distinguish interpolated trade-area medians from Census-published benchmark medians, keep CMBS underwriting, CBRE survey, REIT operating, brokerage report, and asking listing bases separate, and state any omitted or unavailable slices.
+3. Do not create a deal automatically for standalone address research; match or create a deal separately only when the user explicitly asks to do so.
+
 ## Read existing evidence first
 
-1. For a deal that may already have research, call `get_market_research_view` with its deal ID. It returns the governed market-evidence ledger: scope, provenance-bearing figures, assumption checks, signals, run state, and, where enabled, a deal-versus-market comparison whose omitted slices are explained in its scope notes.
+1. For a deal that may already have research, call `get_market_research_view` with its deal ID. It returns the governed market-evidence ledger: scope, provenance-bearing figures, assumption checks, signals, run state, and, where enabled, a deal-versus-market comparison whose omitted slices are explained in its scope notes. Long lists arrive shortened and counted; before citing one of their rows, read the list whole by calling the tool again with `detail` set to its name, paging with `offset`.
 2. For metro context, call `get_metro_trends` with the deal ID, optionally for one panel (jobs, unemployment, income, or migration). It returns the latest readings and their benchmark, not a time series, and carries no verdict on the deal.
 
 ## Run new research
